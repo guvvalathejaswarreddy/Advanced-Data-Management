@@ -1,0 +1,100 @@
+============1. Create constraints & indexes (to avoid duplicates)===========
+// Students
+CREATE CONSTRAINT student_id IF NOT EXISTS
+FOR (s:Student) REQUIRE s.StudentID IS UNIQUE;
+
+// Courses
+CREATE CONSTRAINT course_code IF NOT EXISTS
+FOR (c:Course) REQUIRE c.CourseCode IS UNIQUE;
+
+// Instructors
+CREATE CONSTRAINT staff_id IF NOT EXISTS
+FOR (t:Instructor) REQUIRE t.StaffID IS UNIQUE;
+
+// Departments
+CREATE CONSTRAINT dept_id IF NOT EXISTS
+FOR (d:Department) REQUIRE d.DeptID IS UNIQUE;
+
+=================================================================================
+============ 2. Create Student nodes========================
+LOAD CSV WITH HEADERS FROM 'file:///students.csv' AS row
+MERGE (s:Student {StudentID: row.StudentID})
+SET s.FullName = row.FullName,
+    s.Program = row.Program,
+    s.Year = toInteger(row.Year),
+    s.Mode = row.Mode;
+
+
+============ 3. Create Course nodes ========================
+LOAD CSV WITH HEADERS FROM 'file:///courses.csv' AS row
+MERGE (c:Course {CourseCode: row.CourseCode})
+SET c.Title = row.Title,
+    c.Credits = toInteger(row.Credits),
+    c.Prerequisites = row.Prerequisites,
+    c.Semester = row.Semester;
+
+
+============ 4. Create Instructor nodes ========================
+LOAD CSV WITH HEADERS FROM 'file:///instructors.csv' AS row
+MERGE (t:Instructor {StaffID: row.StaffID})
+SET t.Name = row.Name,
+    t.Dept = row.Dept;
+
+
+
+============ 5. Create Department nodes ========================
+LOAD CSV WITH HEADERS FROM 'file:///departments.csv' AS row
+MERGE (d:Department {DeptID: row.DeptID})
+SET d.DeptName = row.DeptName;
+
+
+============ 6. Create Enrollments relationships ========================
+LOAD CSV WITH HEADERS FROM 'file:///enrollments.csv' AS row
+MATCH (s:Student {StudentID: row.StudentID})
+MATCH (c:Course {CourseCode: row.CourseCode})
+MERGE (s)-[r:ENROLLED_IN {Semester: row.Semester, Year: toInteger(row.Year)}]->(c)
+SET r.Grade = row.Grade;
+
+
+============ 7. Create Class Schedules relationships ========================
+LOAD CSV WITH HEADERS FROM 'file:///class_schedules.csv' AS row
+MATCH (c:Course {CourseCode: row.CourseCode})
+MATCH (t:Instructor {StaffID: row.InstructorID})
+MERGE (t)-[:TEACHES]->(c)
+MERGE (c)-[:HELD_IN {Room: row.Room, Time: row.Time}]->(t);
+
+============ 8. Create Instructor → Department relationships ========================
+MATCH (t:Instructor), (d:Department)
+WHERE t.Dept = d.DeptName
+MERGE (t)-[:BELONGS_TO]->(d);
+
+============ 9. Create Course Prerequisite relationships ========================
+MATCH (c:Course)
+WHERE c.Prerequisites IS NOT NULL AND c.Prerequisites <> 'None'
+MATCH (p:Course {CourseCode: c.Prerequisites})
+MERGE (c)-[:REQUIRES]->(p);
+===================================================================================
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,104 @@
+======== Graph Model(ERD) =======================
+// Schema visualization (label-level ERD)
+CALL db.schema.visualization();
+
+
+// Instance-level: students enrolled -> courses -> instructor -> department
+MATCH (s:Student)-[e:ENROLLED_IN]->(c:Course)
+OPTIONAL MATCH (c)-[h:HELD_IN]->(t:Instructor)
+OPTIONAL MATCH (t)-[b:BELONGS_TO]->(d:Department)
+RETURN s, e, c, h, t, b, d
+LIMIT 500;
+====================================================================================
+
+========== Query 1 — Find all Online Students in "BSc Computer Science"=====
+MATCH (s:Student)
+WHERE s.Program = 'BSc Computer Science' AND s.Mode = 'Online'
+RETURN s.StudentID, s.FullName, s.Program, s.Year, s.Mode
+LIMIT 20;
+
+
+
+========== Query 2 — Find all Courses worth more than 3 credits offered in "Semester 1"===============
+MATCH (c:Course)
+WHERE c.Credits > 3 AND c.Semester = 'Semester 1'
+RETURN c.CourseCode, c.Title, c.Credits, c.Semester
+LIMIT 20;
+
+
+
+
+========== Query 3 — Find all Students who scored grade A or B in Semester 1 of 2023====================
+MATCH (s:Student)-[e:ENROLLED_IN]->(c:Course)
+WHERE e.Semester = 'Semester 1' AND e.Year = 2023 AND e.Grade IN ['A','B']
+RETURN s.StudentID, s.FullName, c.CourseCode, c.Title, e.Grade
+LIMIT 20;
+
+
+
+========== Query 4 — Find all Instructors in Computer Science department teaching after 14:00================
+MATCH (i:Instructor)-[:BELONGS_TO]->(d:Department),
+      (c:Course)-[h:HELD_IN]->(i)
+WHERE d.DeptName = 'Computer Science' AND toInteger(substring(h.Time,0,2)) >= 14
+RETURN i.StaffID, i.Name, d.DeptName, c.CourseCode, c.Title, h.Time
+LIMIT 20;
+
+
+
+
+=================Graph Database========================
+============= Query 1 — Students with A/B grade in Semester 1, 2023=============
+
+MATCH (s:Student)-[e:ENROLLED_IN]->(c:Course)
+WHERE e.Semester = 'Semester 1' AND e.Year = 2023 AND e.Grade IN ['A','B']
+RETURN s, e, c;
+
+
+============ Query 2 — CS Instructors teaching after 14:00 ================
+MATCH (i:Instructor)-[:BELONGS_TO]->(d:Department),
+      (c:Course)-[h:HELD_IN]->(i)
+WHERE d.DeptName = 'Computer Science' AND toInteger(substring(h.Time,0,2)) >= 14
+RETURN i, d, c, h;
+
+
+================= Query 3 — Show all Students and the Courses they are enrolled in===============
+MATCH (s:Student)-[e:ENROLLED_IN]->(c:Course)
+RETURN s, e, c
+LIMIT 30;
+
+
+
+=================== Query 4 — Show all Instructors and the Courses they teach==================
+MATCH (i:Instructor)-[:TEACHES]->(c:Course)
+RETURN i, c
+LIMIT 30;
+
+
+
+============ Query 5 — Show all Departments and their Instructors=========================
+MATCH (d:Department)<-[:BELONGS_TO]-(i:Instructor)
+RETURN d, i
+LIMIT 30;
+
+
+
+================ Query 6 — Show Courses and their Prerequisites =============================
+MATCH (c:Course)-[:REQUIRES]->(p:Course)
+RETURN c, p
+LIMIT 30;
+
+
+
+====================== Query 7— Show Students who failed (Grade = F) and the Courses they failed==================
+MATCH (s:Student)-[e:ENROLLED_IN]->(c:Course)
+WHERE e.Grade = 'F'
+RETURN s, e, c
+LIMIT 30;
+
+
+
+====================== Query 8 — Show Instructors, the Courses they teach, and the Departments they belong to===================
+MATCH (i:Instructor)-[:TEACHES]->(c:Course),
+      (i)-[:BELONGS_TO]->(d:Department)
+RETURN i, c, d
+LIMIT 30;

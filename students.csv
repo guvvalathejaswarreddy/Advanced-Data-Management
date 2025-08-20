@@ -1,0 +1,51 @@
+StudentID,FullName,Program,Year,Mode
+S001,Sarah Hernandez,BSc Biology,3,Online
+S002,John Hernandez,BSc Physics,1,Offline
+S003,Charlotte Johnson,BSc Computer Science,4,Offline
+S004,Emily Jackson,BSc Computer Science,2,Online
+S005,Alexander Jones,BSc Mathematics,3,Hybrid
+S006,Daniel Williams,BSc Computer Science,1,Offline
+S007,John Moore,BSc Computer Science,3,Online
+S008,Amelia Smith,BSc Physics,1,Hybrid
+S009,James Jones,BBA Business,2,Hybrid
+S010,Mia Jackson,BSc Computer Science,2,Offline
+S011,David Davis,BBA Business,1,Hybrid
+S012,Charlotte Rodriguez,BBA Business,3,Online
+S013,Mia Garcia,BA History,4,Offline
+S014,Olivia Johnson,BBA Business,1,Hybrid
+S015,Michael Rodriguez,BSc Physics,1,Hybrid
+S016,Emma Taylor,BSc Mathematics,3,Offline
+S017,James Williams,BBA Business,2,Offline
+S018,Benjamin Hernandez,BSc Physics,2,Hybrid
+S019,David Garcia,BBA Business,1,Offline
+S020,Olivia Wilson,BBA Business,4,Online
+S021,Emma Williams,BSc Mathematics,3,Offline
+S022,John Jones,BSc Physics,4,Hybrid
+S023,John Davis,BSc Mathematics,1,Offline
+S024,Charlotte Thomas,BSc Biology,4,Offline
+S025,Mia Rodriguez,BSc Biology,1,Online
+S026,David Thomas,BSc Mathematics,3,Offline
+S027,Isabella Anderson,BSc Mathematics,3,Hybrid
+S028,Matthew Brown,BSc Biology,2,Hybrid
+S029,Benjamin Moore,BSc Biology,2,Online
+S030,Ethan Rodriguez,BSc Computer Science,4,Online
+S031,Harper Williams,BSc Computer Science,2,Offline
+S032,Sarah Martin,BSc Biology,2,Hybrid
+S033,James Smith,BA History,3,Hybrid
+S034,Alexander Smith,BSc Mathematics,4,Offline
+S035,Michael Miller,BSc Computer Science,1,Offline
+S036,James Garcia,BSc Biology,2,Online
+S037,William Wilson,BBA Business,4,Hybrid
+S038,Benjamin Gonzalez,BSc Physics,3,Hybrid
+S039,Emily Gonzalez,BBA Business,2,Offline
+S040,Daniel Martinez,BSc Biology,4,Offline
+S041,Charlotte Williams,BBA Business,2,Offline
+S042,Sarah Brown,BSc Physics,3,Hybrid
+S043,Olivia Martinez,BSc Physics,4,Offline
+S044,Harper Brown,BSc Physics,2,Hybrid
+S045,Emma Martin,BSc Physics,4,Offline
+S046,Olivia Jones,BSc Mathematics,1,Online
+S047,Daniel Miller,BSc Mathematics,4,Hybrid
+S048,Emily Williams,BSc Computer Science,2,Hybrid
+S049,John Wilson,BA History,4,Online
+S050,Emma Hernandez,BSc Mathematics,3,Offline
